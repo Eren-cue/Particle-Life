@@ -2,7 +2,6 @@
 
 # Particle-Life
 
-## "Projekt beschreibung"
 Anwendung zur Simulation von Partikeln in Raum.
 
 ## Screenshot / GIF Sammlung
