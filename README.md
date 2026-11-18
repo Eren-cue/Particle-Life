@@ -4,7 +4,7 @@
 ## Lernziele
 Das Projekt verbindet die Themen des gesamten Moduls. Nach Abschluss sollt ihr insbesondere
 Erfahrung gesammelt haben mit:
-<br>
+<br><br>
 ihrem Partikeltyp,<br>
 ihrem Abstand zueinander,<br>
 einer Interaktionsmatrix,<br>
