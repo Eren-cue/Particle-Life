@@ -1,0 +1,45 @@
+name: CI
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+
+jobs:
+  test:
+    name: Test (${{ matrix.os }}, Python ${{ matrix.python-version }})
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest]
+        python-version: ['3.12', '3.13', '3.14']
+        include:
+          - os: windows-latest
+            python-version: '3.13'
+          - os: macos-latest
+            python-version: '3.13'
+
+    steps:
+      - name: Code auschecken
+        uses: actions/checkout@v7
+
+      - name: uv installieren
+        uses: astral-sh/setup-uv@v10.0.0
+        with:
+          python-version: ${{ matrix.python-version }}
+
+      - name: Python ${{ matrix.python-version }} einrichten
+        run: uv python install ${{ matrix.python-version }}
+
+      - name: sync Project
+        run: uv sync 
+
+      - name: Ruff Code-Style & Formatting prüfen
+        run: |
+          uv run ruff check
+          uv run ruff format --check
+
+      - name: Pytest ausführen
+        run: uv run pytest
