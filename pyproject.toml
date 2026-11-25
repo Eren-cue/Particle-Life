@@ -14,10 +14,7 @@ dependencies = [
 ]
 
 [dependency-groups]
-dev = [
-    "pytest>=8",
-    "ruff>=0.14",
-]
+dev = []
 
 [project.scripts]
 particle-life = "particle_life:main"
