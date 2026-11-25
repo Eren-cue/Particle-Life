@@ -1,4 +1,3 @@
-import pytest
 
 
 def dummy_function():
