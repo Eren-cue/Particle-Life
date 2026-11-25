@@ -1,7 +1,8 @@
 import pytest
 import os
 
-
+def dummy_function():
+    assert True == True
 
 # imports von particles.py
 # hier wertden die particles getestet
