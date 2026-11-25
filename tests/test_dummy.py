@@ -1,4 +1,5 @@
 
+TESTING = True
 
 def dummy_function():
-    True == True
+    assert TESTING == True
