@@ -5,6 +5,12 @@
 
 Anwendung zur Simulation von Partikeln in Raum.
 
+## Contributors
+
+<a href="https://github.com/Eren-cue/Particle-Life/graphs/contributors" >
+  <img src="https://contrib.rocks/image?repo=Eren-cue/Particle-Life" /> 
+</a>
+
 ## Screenshot / GIF Sammlung
 
 ## Installation mit uv
