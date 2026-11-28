@@ -13,6 +13,11 @@ Anwendung zur Simulation von Partikeln in Raum.
 
 ## Wichtige Parameter
 
+| Parameter                | Type                                             | Description                                      |
+|-----------------------|--------------------------------------------------|--------------------------------------------------|
+| param1_test          | string                                           | param1_test does nothing |
+| param2_test         | int                                           | param2_test (description bla bla bla) |
+
 ## Projekt Struktur
 <img src="assets/architecture.png" alt="Aufbau des Projekts" width="850" />
 
