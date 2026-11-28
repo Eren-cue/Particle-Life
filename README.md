@@ -14,7 +14,7 @@ Anwendung zur Simulation von Partikeln in Raum.
 ## Wichtige Parameter
 
 ## Projekt Struktur
-<img src="assets/architecture.png" alt="Aufbau des Projekts" width="800" />
+<img src="assets/architecture.png" alt="Aufbau des Projekts" width="850" />
 
 ## Tests / Benchmarks
 
