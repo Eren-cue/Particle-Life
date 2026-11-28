@@ -2,6 +2,22 @@
 
 # Particle-Life
 
+
+Anwendung zur Simulation von Partikeln in Raum.
+
+## Screenshot / GIF Sammlung
+
+## Installation mit uv
+
+## Wie startet man die Anwendung?
+
+## Wichtige Parameter
+
+## Projekt Struktur
+
+## Tests / Benchmarks
+
+
 ## Lernziele
 Das Projekt verbindet die Themen des gesamten Moduls. Nach Abschluss sollt ihr insbesondere
 Erfahrung gesammelt haben mit:
