@@ -1,0 +1,46 @@
+<mxfile host="app.diagrams.net" agent="Gemini">
+  <diagram id="particle-life-arch" name="Software-Architektur">
+    <mxGraphModel dx="1273" dy="834" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1169" pageHeight="827" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="config_class" parent="1" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacingLeft=8;spacingTop=6;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=12;" value="&lt;b&gt;SimulationConfig&lt;/b&gt;&lt;hr&gt;- n_particles: int&lt;br&gt;- n_types: int&lt;br&gt;- interaction_matrix: np.ndarray&lt;br&gt;- max_size: float&lt;br&gt;- friction: float (Faktor)&lt;br&gt;- dt: float&lt;br&gt;- seed: int" vertex="1">
+          <mxGeometry height="150" width="240" x="40" y="460" as="geometry" />
+        </mxCell>
+        <mxCell id="types_class" parent="1" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacingLeft=8;spacingTop=6;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=12;" value="&lt;b&gt;ParticleType&lt;/b&gt;&lt;hr&gt;- id: int&lt;br&gt;- color: str" vertex="1">
+          <mxGeometry height="90" width="240" x="30" y="220" as="geometry" />
+        </mxCell>
+        <mxCell id="particles_class" parent="1" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacingLeft=8;spacingTop=6;fillColor=#d5e8d4;strokeColor=#82b366;fontSize=12;" value="&lt;b&gt;Particles&lt;/b&gt;&lt;hr&gt;- x_coordinate: np.ndarray (float)&lt;br&gt;- y_coordinate: np.ndarray (float)&lt;br&gt;- x_velocity: np.ndarray (float)&lt;br&gt;- y_velocity: np.ndarray (float)&lt;br&gt;- types: np.ndarray (int)&lt;hr&gt;&lt;i&gt;Array-Länge = Anzahl der Partikel (N)&lt;/i&gt;" vertex="1">
+          <mxGeometry height="160" width="310" x="420" y="213" as="geometry" />
+        </mxCell>
+        <mxCell id="sim_class" parent="1" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacingLeft=8;spacingTop=6;fillColor=#fff2cc;strokeColor=#d6b656;fontSize=12;" value="&lt;b&gt;Simulation&lt;/b&gt;&lt;hr/&gt;- config: SimulationConfig&lt;br/&gt;- state: Particles&lt;br/&gt;- rng: np.random.Generator&lt;hr/&gt;+ step() -&amp;gt; None&lt;br/&gt;+ reset() -&amp;gt; None&lt;br/&gt;+ get_state() -&amp;gt; Particles" vertex="1">
+          <mxGeometry height="150" width="310" x="420" y="433" as="geometry" />
+        </mxCell>
+        <mxCell id="gui_class" parent="1" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacingLeft=8;spacingTop=6;fillColor=#ffe6cc;strokeColor=#d79b00;fontSize=12;" value="&lt;b&gt;GUI&lt;/b&gt;&lt;br&gt;&lt;i&gt;(VisPy + PySide6)&lt;/i&gt;&lt;hr&gt;-&amp;nbsp;&lt;hr&gt;+ update_python" vertex="1">
+          <mxGeometry height="150" width="250" x="910" y="273" as="geometry" />
+        </mxCell>
+        <mxCell id="test_box" parent="1" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacingLeft=8;spacingTop=6;fillColor=#e1d5e7;strokeColor=#9673a6;fontSize=12;" value="&lt;b&gt;Benchmarks&lt;/b&gt;&lt;hr&gt;" vertex="1">
+          <mxGeometry height="110" width="210" x="930" y="493" as="geometry" />
+        </mxCell>
+        <mxCell id="edge1" edge="1" parent="1" source="config_class" style="endArrow=classic;html=1;exitX=1;exitY=0.5;entryX=0;entryY=0.5;fontSize=11;" target="sim_class" value="konfiguriert">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="edge2" edge="1" parent="1" source="types_class" style="endArrow=classic;html=1;exitX=1;exitY=0.5;entryX=0;entryY=0.75;fontSize=11;" target="particles_class" value="ordnet Farben zu">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="edge3" edge="1" parent="1" source="sim_class" style="endArrow=classic;html=1;exitX=0.5;exitY=0;entryX=0.5;entryY=1;fontSize=11;" target="particles_class" value="aktualisiert in step()">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="edge4" edge="1" parent="1" source="particles_class" style="endArrow=classic;html=1;exitX=1;exitY=0.5;entryX=0;entryY=0.35;fontSize=11;" target="gui_class" value="liest Zustand (x, y, types)">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="edge5" edge="1" parent="1" source="gui_class" style="endArrow=classic;html=1;exitX=0;exitY=0.75;entryX=1;entryY=0.25;fontSize=11;" target="sim_class" value="ruft step() auf">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="edge6" edge="1" parent="1" source="test_box" style="endArrow=classic;html=1;exitX=0;exitY=0.5;entryX=1;entryY=0.75;fontSize=11;" target="sim_class" value="führt headless aus">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
