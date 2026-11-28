@@ -15,6 +15,11 @@ Anwendung zur Simulation von Partikeln in Raum.
 
 ## Installation mit uv
 
+1. setup uv
+```sh
+uv snyc
+```
+
 ## Wie startet man die Anwendung?
 
 ## Wichtige Parameter
