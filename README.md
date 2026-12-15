@@ -17,7 +17,7 @@ Anwendung zur Simulation von Partikeln in Raum.
 
 1. setup uv
 ```sh
-uv snyc
+uv sync
 ```
 
 ## Wie startet man die Anwendung?
